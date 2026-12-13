@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "awake",
+  "title": "Awake",
+  "description": "Lean macOS keep-awake with two clear states: On (awake while open) and On+ (awake with lid closed, display dark).",
+  "icon": "icon.png",
+  "author": "michelosswald",
+  "categories": ["System"],
+  "keywords": ["awake", "keep awake", "amphetamine", "caffeinate", "clamshell", "lid", "sleep", "on+"],
+  "platforms": ["macOS"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "awake",
+      "title": "Awake",
+      "description": "Control On (lid open) and On+ (lid closed) keep-awake sessions",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "input",
+          "placeholder": "on 2h, on+ 4h, 5pm, off",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle Awake",
+      "description": "Instantly toggle keep-awake with a shortcut",
+      "mode": "no-view",
+      "interval": "1m"
+    },
+    {
+      "name": "menu-bar",
+      "title": "Awake Menu Bar",
+      "description": "Glanceable menu bar status and quick On / On+ controls",
+      "mode": "menu-bar",
+      "interval": "30s"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "toggleMode",
+      "title": "Toggle",
+      "description": "State activated by Toggle Awake.",
+      "type": "dropdown",
+      "required": false,
+      "default": "on-plus",
+      "data": [
+        { "title": "On+", "value": "on-plus" },
+        { "title": "On", "value": "on" },
+        { "title": "Cycle", "value": "cycle" }
+      ]
+    },
+    {
+      "name": "batteryFloor",
+      "title": "Battery",
+      "description": "Pause on battery at or below level.",
+      "type": "dropdown",
+      "required": false,
+      "default": "20",
+      "data": [
+        { "title": "30%", "value": "30" },
+        { "title": "20%", "value": "20" },
+        { "title": "10%", "value": "10" },
+        { "title": "Off", "value": "0" }
+      ]
+    },
+    {
+      "name": "thermalGuard",
+      "title": "Thermal",
+      "label": "Pause On+ if hot",
+      "description": "Restore sleep on critical heat.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "menuBarLabel",
+      "title": "Menu Bar",
+      "description": "Text shown next to the icon.",
+      "type": "dropdown",
+      "required": false,
+      "default": "icon-only",
+      "data": [
+        { "title": "Icon Only", "value": "icon-only" },
+        { "title": "Timer", "value": "timer-only" },
+        { "title": "State & Timer", "value": "mode-and-timer" }
+      ]
+    }
+  ],
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "check": "bun run typecheck && bun run test",
+    "format:swift": "swift format -i -r swift/Sources swift/Tests",
+    "test": "bun test src/ && (cd swift && swift run AwakePolicyTests)",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@raycast/api": "^1.95.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}
