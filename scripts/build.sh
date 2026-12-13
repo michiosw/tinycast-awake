@@ -35,6 +35,9 @@ chmod 0755 "$DIST/assets/awake-daemon"
 bun - "$ROOT/package.json" "$ICON" "$DIST/package.json" <<'EOF'
 const [srcPath, iconName, outPath] = process.argv.slice(2);
 const manifest = await Bun.file(srcPath!).json();
+delete manifest.$schema;
+delete manifest.devDependencies;
+delete manifest.scripts;
 manifest.icon = iconName;
 await Bun.write(outPath!, `${JSON.stringify(manifest, null, 2)}\n`);
 EOF

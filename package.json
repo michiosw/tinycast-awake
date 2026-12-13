@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "awake",
   "title": "Awake",
-  "description": "Lean macOS keep-awake with two clear states: On (awake while open) and On+ (awake with lid closed, display dark).",
+  "description": "Keep your Mac awake from Tinycast, even with the lid closed.",
   "icon": "icon.png",
   "author": "michelosswald",
   "categories": ["System"],
@@ -92,6 +92,7 @@
   ],
   "scripts": {
     "build": "bash scripts/build.sh",
+    "release": "bash scripts/release.sh",
     "check": "bun run typecheck && bun run test",
     "format:swift": "swift format -i -r swift/Sources swift/Tests",
     "test": "bun test src/ && (cd swift && swift run AwakePolicyTests)",
