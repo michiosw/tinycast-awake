@@ -2,18 +2,37 @@
 
 Keep your Mac awake from [Tinycast](https://tinycast.dev), even with the lid closed.
 
-- `on 45m` keeps your Mac and display awake with the lid open.
-- `on+ 2h` lets a build or upload finish with the lid closed. [One-time admin setup](ON-PLUS.md).
-- `off` ends the session. You can also stop automatically when an app quits.
+**[Download Awake for Mac (.zip)](https://github.com/michiosw/tinycast-awake/releases/latest/download/Awake-macOS-universal.zip)** · [Release notes](https://github.com/michiosw/tinycast-awake/releases/latest)
 
-**Never put an awake MacBook in a bag.**
+macOS 14 or later · Apple silicon and Intel · No build tools needed
 
 ## Install
 
-From the project folder, with Bun and Swift 6:
+1. Unzip `Awake-macOS-universal.zip`.
+2. In Tinycast, go to **Settings → Extensions → Install → Add from folder…**
+3. Select the extracted `Awake` folder.
+
+<details>
+<summary>Build from source instead</summary>
+
+With Bun and Swift 6 installed, run this from the project folder:
 
 ```sh
 bun install && bun run build
 ```
 
-In Tinycast, go to **Settings → Extensions → Install → Add from folder…** and select `dist/`.
+Follow steps 2 and 3 above, selecting `dist/` instead of `Awake`.
+
+</details>
+
+## Use
+
+Open Awake in Tinycast and type:
+
+- `on 45m` to keep your Mac and display awake for 45 minutes with the lid open.
+- `on+ 2h` to keep a build or upload running for two hours with the lid closed. [One-time admin setup](ON-PLUS.md).
+- `off` to stop early.
+
+Instead of a timer, you can choose an app and Awake will stop when it quits.
+
+**Never put an awake MacBook in a bag.**
